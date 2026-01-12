@@ -122,17 +122,19 @@ public class GridMap : MonoBehaviour
             list.Add(node);
         }
     }
-    ///// <summary>
-    ///// 타워 배치 시 해당 위치를 막힘으로 설정
-    ///// </summary>
-    //public void SetWalkable(Vector3 worldPos, bool isWalkable)
-    //{
-    //    PathNode node = GetNode(worldPos);
-    //    if(node != null)
-    //    {
-    //        node.isWalkable = isWalkable;
-    //    }
-    //}
+
+    /// <summary>
+    /// 타워 배치 시 해당 위치를 막힘으로 설정
+    /// </summary>
+    public void SetWalkable(Vector3 worldPos, bool isWalkable)
+    {
+        PathNode node = GetNode(worldPos);
+        if(node != null)
+        {
+            node.isWalkable = isWalkable;
+        }
+    }
+
     /// <summary>
     /// 그리드 전체 재계산 (장애물 배치 / 제거 후)
     /// </summary>
