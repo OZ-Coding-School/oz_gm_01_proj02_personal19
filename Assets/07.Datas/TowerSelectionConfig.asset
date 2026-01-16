@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f5bae17d8f36a041b051070967c253f, type: 3}
+  m_Name: TowerSelectionConfig
+  m_EditorClassIdentifier: 
+  availableTowers:
+  - displayName: 
+    icon: {fileID: 0}
+    description: 
+    towerData: {fileID: 11400000, guid: f2ef80a01d8afcd429ae12c6c04d121d, type: 2}
+    normalColor: {r: 0, g: 0, b: 0, a: 0}
+    highlightColor: {r: 0, g: 0, b: 0, a: 0}
+    disabledColor: {r: 0, g: 0, b: 0, a: 0}
+    isUnlocked: 0
+    unLockLevel: 0
+  - displayName: 
+    icon: {fileID: 0}
+    description: 
+    towerData: {fileID: 11400000, guid: 63178ccac52e32d4196d012abd75081b, type: 2}
+    normalColor: {r: 0, g: 0, b: 0, a: 0}
+    highlightColor: {r: 0, g: 0, b: 0, a: 0}
+    disabledColor: {r: 0, g: 0, b: 0, a: 0}
+    isUnlocked: 0
+    unLockLevel: 0
+  iconSize: 80
+  iconSpacing: 10
+  eneableHotkeys: 1
+  scrollSpeed: 1
+  enableMouseWhellScroll: 1

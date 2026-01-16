@@ -22,6 +22,9 @@ public class EnemyHealth : MonoBehaviour
 
     private EnemyAdvanced enemyScript;
     private Renderer meshRenderer;
+
+    // ªÁ∏¡ ¿Ã∫•∆Æ
+    public System.Action OnDeath;
     private void Awake()
     {
         enemyScript = GetComponent<EnemyAdvanced>();

@@ -15,7 +15,8 @@ public enum TowerDirection
 /// <summary>
 /// 타워 기본 정보
 /// </summary>
-public class TowerData
+[CreateAssetMenu(fileName = "TowerData", menuName = "Game/Tower/Tower Data")]
+public class TowerData : ScriptableObject
 {
     [Header("Tower Info")]
     public string towerName;

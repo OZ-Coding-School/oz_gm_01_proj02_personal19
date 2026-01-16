@@ -49,7 +49,7 @@ public class TowerPoolManager : MonoBehaviour
             }
         }
     }
-    public Tower spawnTower(string towerName, Vector3 position, TowerDirection direction,Vector2Int gridPos, GridMap gridMap)
+    public Tower SpawnTower(string towerName, Vector3 position, TowerDirection direction,Vector2Int gridPos, GridMap gridMap)
     {
         if(!pools.ContainsKey(towerName))
         {

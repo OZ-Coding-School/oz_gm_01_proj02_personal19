@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee3e743d007332b4aaf03de0474cce00, type: 3}
+  m_Name: basic_Tower_03
+  m_EditorClassIdentifier: 
+  towerName: basic_tower_03
+  prefab: {fileID: 1791165765685050, guid: 16356cdf71fc4b0499d0b7fd3d6c0cd9, type: 3}
+  rangeWidth: 3
+  rangeHeight: 3
+  maxTargets: 3
+  attackSpeed: 1
+  damamge: 30
+  buildCost: 100
+  sellValue: 50

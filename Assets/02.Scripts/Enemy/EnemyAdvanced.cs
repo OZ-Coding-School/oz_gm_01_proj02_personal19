@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 /// <summary>
@@ -42,6 +40,7 @@ public class EnemyAdvanced : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform targetDestination;
     [SerializeField] private AStarPathfinding pathfinding;
+    [SerializeField] private EnemyStats enemyStats;
 
     private List<Vector3> currentPath;
     private int currentWaypointIndex = 0;
@@ -65,8 +64,18 @@ public class EnemyAdvanced : MonoBehaviour
             }
         }
 
+        if(movementType == MovementType.Teleporting && teleportPoints.Count == 0)
+        {
+            TeleportPointManager manager = FindFirstObjectByType<TeleportPointManager>();
+            if(manager != null)
+            {
+                teleportPoints = manager.GetTeleportPoints();
+            }
+        }
+
         CalculatePath();
 
+        // 비행유닛이면 높이 조정
         if (movementType == MovementType.Flying)
         {
             Vector3 pos = transform.position;
@@ -286,7 +295,35 @@ public class EnemyAdvanced : MonoBehaviour
     /// </summary>
     private void OnReachDestination()
     {
-        //TODO:  게임로직 추가 (플레이처 체력 감소)
+        Debug.Log($"Enemy {gameObject.name} reached destination!");
+
+        ApplyDefensePointDamage();
+
+        Destroy(gameObject);
+    }
+
+    /// <summary>
+    /// EnemyStats 설정
+    /// </summary>
+    public void SetEnemyStats(EnemyStats stats)
+    {
+        enemyStats = stats;
+    }
+    private void ApplyDefensePointDamage()
+    {
+        int damage = 1;
+
+        if (enemyStats != null)
+        {
+            damage = enemyStats.defensePointDamage;
+        }
+
+        if(GameManager.Instance != null)
+        {
+            GameManager.Instance.DamagePlayer(damage);
+        }
+
+        Debug.Log($"Player took {damage} defense point damage!");
     }
     /// <summary>
     /// 적이 죽었을 때
@@ -343,6 +380,7 @@ public class EnemyAdvanced : MonoBehaviour
                 Gizmos.DrawSphere(currentPath[currentPath.Count - 1], 0.1f);
             }
 
+            // 현재 목표 웨이포인트 강조
             if(currentWaypointIndex < currentPath.Count)
             {
                 Gizmos.color = Color.yellow;

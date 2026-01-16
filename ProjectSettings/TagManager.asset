@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 2
   tags:
   - EnemyTarget
+  - TeleportEntrance
+  - Tower
+  - SpawnPoint
   layers:
   - Default
   - TransparentFX
@@ -15,7 +18,7 @@ TagManager:
   - Tower
   - Obstacle
   - Enemy
-  - 
+  - Hill
   - 
   - 
   - 

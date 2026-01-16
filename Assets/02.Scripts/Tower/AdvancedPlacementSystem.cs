@@ -231,7 +231,7 @@ public class AdvancedPlacementSystem : MonoBehaviour
     /// </summary>
     private void PlaceTower(PathNode node)
     {
-        Tower tower = towerPoolManager.spawnTower(
+        Tower tower = towerPoolManager.SpawnTower(
             selectedTowerType,
             node.worldPosition,
             currentTowerDirection,
