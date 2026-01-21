@@ -367,6 +367,11 @@ public class TowerDragDropSystem : MonoBehaviour
         isValidPlacement = false;
     }
 
+    private void ShowTooltip()
+    {
+
+    }
+
     public bool IsDragging => currentDraggingTower != null;
     public TowerUIData CurrentDraggingTower => currentDraggingTower;
 }

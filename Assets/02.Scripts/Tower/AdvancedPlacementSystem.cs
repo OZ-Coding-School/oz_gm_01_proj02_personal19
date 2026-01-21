@@ -55,7 +55,7 @@ public class AdvancedPlacementSystem : MonoBehaviour
             pathfinding = FindObjectOfType<AStarPathfinding>();
         }
     }
-
+    
     private void Update()
     {
         if (currentMode == PlacementMode.None) return;

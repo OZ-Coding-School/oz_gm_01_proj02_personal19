@@ -1,6 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+public enum TerrainType
+{
+    Ground,     // 평지 - 이동 가능
+    Hill,       // 언덕 - 이동 불가
+    Water,      // 물 - 이동 불가
+    Obstacle    // 장애물 - 이동 불가
+}
+
 public class GridMap : MonoBehaviour
 {
     [Header("Grid Setting")]
@@ -9,8 +17,22 @@ public class GridMap : MonoBehaviour
     [SerializeField] private float cellSize = 1f;
     [SerializeField] private Vector3 gridOrigin = Vector3.zero;
 
+    [Header("Terrian Detection")]
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask hillLayer;
+    [SerializeField] private float raycastHeight = 10f;
+    [SerializeField] private float raycastDistance = 20f;
+
+    [Header("Height Detection")]
+    [SerializeField] private float groundHeight = 0f;
+    [SerializeField] private float hillHeightThreshold = 0.5f;
+
     [Header("Visualization")]
     [SerializeField] private bool showGrid = true;
+    [SerializeField] private bool showTerrainTypes = true;
+    [SerializeField] private Color groundColor = Color.green;
+    [SerializeField] private Color hillColor = Color.gray;
+    [SerializeField] private Color obstacleColor = Color.red;
     [SerializeField] private Color walkableColor = Color.white;
     [SerializeField] private Color blockedColor = Color.red;
 
@@ -29,9 +51,25 @@ public class GridMap : MonoBehaviour
             for(int z = 0; z<gridHeight; z++)
             {
                 Vector3 worldPos = GetWorldPosition(x, z);
+
+                TerrainType terrainType = DetectTerrainType(worldPos);
+
+                bool walkable = IsTerrainWalkable(terrainType);
+
+                if(walkable)
+                {
+                    walkable = !HasObstacle(worldPos);
+                }
+
+                PathNode node = new PathNode(new Vector2Int(x, z), worldPos, walkable);
+                node.terrainType = terrainType;
+
+                grid[x, z] = node;
             }
         }
+        Debug.Log($"Grid initialized: {gridWidth} x {gridHeight} calls");
     }
+
     /// <summary>
     /// 그리드 좌표를 월드 좌표로 변환
     /// </summary>
@@ -39,6 +77,7 @@ public class GridMap : MonoBehaviour
     {
         return gridOrigin + new Vector3(x * cellSize, 0, z * cellSize);
     }
+
     /// <summary>
     /// 월드 좌표를 그리드 좌표로 변환
     /// </summary>
@@ -52,23 +91,78 @@ public class GridMap : MonoBehaviour
 
         return new Vector2Int(x, z);
     }
-    /// <summary>
-    /// 해당 위치가 통행 가능한지 체크(장애물 등 확인)
-    /// </summary>
-    private bool CheckWalkalbe(Vector3 worldPos)
-    {
-        Collider[] colliders = Physics.OverlapSphere(worldPos, cellSize * 0.4f);
 
-        foreach(Collider collider in colliders)
+    /// <summary>
+    /// 지형 타입 감지
+    /// </summary>
+    private TerrainType DetectTerrainType(Vector3 worldPos)
+    {
+        Vector3 rayStart = worldPos + Vector3.up * raycastHeight;
+        Ray ray =new Ray(rayStart, Vector3.down);
+        RaycastHit hit;
+
+        // Hill 레이어 체크 (우선순위 높음)
+        if (Physics.Raycast(ray, out hit, raycastDistance, hillLayer))
         {
-            if(collider.CompareTag("Obstacle"))
+            if(hit.normal.y > 0.9f)
             {
-                return false;
+                return TerrainType.Hill;
             }
         }
 
-        return true;
+        // Ground 레이어 체크
+        if (Physics.Raycast(ray, out hit, raycastDistance, groundLayer))
+        {
+            if (hit.point.y > groundHeight + hillHeightThreshold)
+            {
+                return TerrainType.Hill;
+            }
+        }
+        return TerrainType.Obstacle;
     }
+
+    /// <summary>
+    /// 지형 타입이 이동 가능한지 확인
+    /// </summary>
+    private bool IsTerrainWalkable(TerrainType type)
+    {
+        switch (type)
+        {
+            case TerrainType.Ground:
+                return true;
+
+            case TerrainType.Hill:
+                return false;
+
+            case TerrainType.Obstacle:
+                return false;
+
+            case TerrainType.Water:
+                return false;
+
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>
+    /// 장애물 확인
+    /// </summary>
+    private bool HasObstacle(Vector3 worldPos)
+    {
+        Collider[] colliders = Physics.OverlapSphere(worldPos, cellSize * 0.4f);
+
+        foreach(Collider col in colliders)
+        {
+            if(col.CompareTag("Tower") || col.CompareTag("Obstacle"))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>
     /// 특정 위치의 노드 가져오기
     /// </summary>
@@ -80,6 +174,7 @@ public class GridMap : MonoBehaviour
         }
         return null;
     }
+
     /// <summary>
     /// 월드 좌표로 노드 가져오기
     /// </summary>
@@ -88,6 +183,7 @@ public class GridMap : MonoBehaviour
         Vector2Int gridPos = GetGridPosition(worldPos);
         return null;
     }
+
     /// <summary>
     /// 특정 노드의 이웃 노드를 가져오기 (상하좌우, 선택적으로 대각선)
     /// <returns></returns>
@@ -145,10 +241,33 @@ public class GridMap : MonoBehaviour
             for(int y = 0; y< gridHeight; y++)
             {
                 Vector3 worldPos = GetWorldPosition(x, y);
-                grid[x,y].isWalkable = CheckWalkalbe(worldPos);
+
+                TerrainType terrainType = DetectTerrainType(worldPos);
+                bool walkable = IsTerrainWalkable(terrainType);
+
+                if(walkable)
+                {
+                    walkable = !HasObstacle(worldPos);
+                }
+
+                grid[x, y].isWalkable = walkable;
+                grid[x, y].terrainType = terrainType;
             }
         }
     }
+
+    [ContextMenu("Reinitialize Grid")]
+    public void ReinitializeGrid()
+    {
+        InitializeGrid();
+    }
+
+    public int Width => gridWidth;
+    public int Height => gridHeight;
+
+    /// <summary>
+    /// 디버그용 그리드 시각화
+    /// </summary>
     private void OnDrawGizmos()
     {
         if (!showGrid || grid == null) return;
@@ -159,10 +278,43 @@ public class GridMap : MonoBehaviour
             {
                 Vector3 pos = GetWorldPosition(x, y);
 
-                if (grid[x,y] != null)
+                if (grid[x, y] != null)
                 {
-                    Gizmos.color = grid[x,y].isWalkable ? walkableColor : blockedColor;
+                    Color gizmoColor;
+
+                    if (showTerrainTypes)
+                    {
+                        switch (grid[x, y].terrainType)
+                        {
+                            case TerrainType.Ground:
+                                gizmoColor = groundColor;
+                                break;
+
+                            case TerrainType.Hill:
+                                gizmoColor = hillColor;
+                                break;
+
+                            case TerrainType.Obstacle:
+                                gizmoColor = obstacleColor;
+                                break;
+
+                            default:
+                                gizmoColor = blockedColor;
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        gizmoColor = grid[x, y].isWalkable ? walkableColor : blockedColor;
+                    }
+
+                    Gizmos.color = gizmoColor;
                     Gizmos.DrawWireCube(pos, Vector3.one * cellSize * 0.9f);
+
+                    if (!grid[x,y].isWalkable)
+                    {
+                        Gizmos.DrawSphere(pos, cellSize * 0.1f);
+                    }
                 }
             }
         }

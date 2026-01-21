@@ -23,8 +23,8 @@ MonoBehaviour:
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
   waves:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 6a3d9c251a355e4428388ade9636177d, type: 2}
+  - {fileID: 11400000, guid: 2336a817fd5286744aa8ad5d8474b1bc, type: 2}
   bossWave: {fileID: 0}
   difficultyMultiplier: 1
   healthMultiplier: 1
@@ -34,4 +34,4 @@ MonoBehaviour:
   startingLives: 10
   requireBossKill: 1
   clearRewardScore: 500
-  nextStage: {fileID: 0}
+  nextStage: {fileID: 11400000, guid: 979091934f7d9374dbe5b7b9561cebe3, type: 2}

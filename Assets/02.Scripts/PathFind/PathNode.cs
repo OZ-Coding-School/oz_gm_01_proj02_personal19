@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PathNode : MonoBehaviour
 {
+    public TerrainType terrainType;  // 각 노드가 어떤 지형인지 저장
     public Vector2Int gridPosition;  // 그리드 상의 위치
     public Vector3 worldPosition;    // 월드 공간 상의 위치
     public bool isWalkable;          // 통행 가능 여부
@@ -18,6 +19,7 @@ public class PathNode : MonoBehaviour
         gridPosition = gridPos; 
         worldPosition = worldPos;
         isWalkable = walkable;
+        terrainType = TerrainType.Ground;
     }
     /// <summary>
     /// 노드를 리셋하여 재사용 가능하게 만듦

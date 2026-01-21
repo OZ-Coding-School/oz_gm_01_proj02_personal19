@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20508a7c6f4eb174483d9784d11220f6, type: 3}
+  m_Name: t_EliteEnemy_Stats
+  m_EditorClassIdentifier: 
+  enemyName: Elite Enemy
+  enemyID: 101
+  enemyIcon: {fileID: 0}
+  movementType: 0
+  moveSpeed: 3
+  rotationSpeed: 10
+  maxHealth: 200
+  armor: 0
+  attackDamage: 10
+  enemyArmor: 0
+  pointReward: 50
+  scoreReward: 10
+  enemyRank: 1
+  defensePointDamage: 2
+  canAttackTowers: 1
+  isFlying: 0
+  isBoss: 0
+  canTeleport: 0
+  prefab: {fileID: 1882845395014093653, guid: d20e5b995806ab94894209ff29de1271, type: 3}
+  scale: 1
+  tintColor: {r: 1, g: 1, b: 1, a: 1}

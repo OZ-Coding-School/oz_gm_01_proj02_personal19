@@ -13,6 +13,6 @@ public class LivesUI : MonoBehaviour
     }
     private void UpdateLivesDisplay(int lives)
     {
-        livesText.text = $"Lives: {lives}/{maxLives}";
+        livesText.text = $"Lives: {lives}";
     }
 }

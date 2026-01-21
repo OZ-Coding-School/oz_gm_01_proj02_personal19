@@ -13,6 +13,6 @@ public class PointUI : MonoBehaviour
     }
     private void UpdatePointDisplay(int point)
     {
-        pointText.text = $"Point: {pointText}";
+        pointText.text = $"Point: {point}";
     }
 }

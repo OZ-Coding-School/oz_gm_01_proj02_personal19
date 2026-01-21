@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// 순간이동 포인트 정보
 /// </summary>
-public class TeleportPoint
+public class TeleportPoint : MonoBehaviour
 {
     public Transform entrance;   //입구 위치
     public Transform exit;       //출구 위치

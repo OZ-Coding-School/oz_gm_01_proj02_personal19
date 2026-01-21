@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyStats: {fileID: 11400000, guid: 69058d818d4bff14ea6ffe8c54f9ad71, type: 2}
   spawnTime: 0
-  spawnPointIndex: 0
-  waitBeforeMove: 0
+  spawnPointIndex: 1
+  waitBeforeMove: 5
   pausePoints: []
   pauseDurations: []
