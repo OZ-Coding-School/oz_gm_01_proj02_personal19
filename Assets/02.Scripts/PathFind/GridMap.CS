@@ -175,6 +175,10 @@ public class GridMap : MonoBehaviour
         return null;
     }
 
+    public PathNode GetNode(Vector2Int gridPos)
+    {
+        return GetNode(gridPos.x, gridPos.y);
+    }
     /// <summary>
     /// 월드 좌표로 노드 가져오기
     /// </summary>

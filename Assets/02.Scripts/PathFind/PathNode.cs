@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PathNode : MonoBehaviour
+public class PathNode
 {
     public TerrainType terrainType;  // 각 노드가 어떤 지형인지 저장
     public Vector2Int gridPosition;  // 그리드 상의 위치

@@ -192,7 +192,7 @@ public class TowerSelctionPanel : MonoBehaviour
         Text nameText = nameObj.AddComponent<Text>();
         nameText.alignment = TextAnchor.MiddleCenter;
         nameText.fontSize = 12;
-        nameText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        nameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
         // 비용 텍스트
         GameObject costObj = new GameObject("Cost");
@@ -207,7 +207,7 @@ public class TowerSelctionPanel : MonoBehaviour
         costText.fontSize = 14;
         costText.fontStyle = FontStyle.Bold;
         costText.color = Color.yellow;
-        costText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        costText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
         return iconObj;
     }

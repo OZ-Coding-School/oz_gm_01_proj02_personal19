@@ -222,13 +222,13 @@ public class TowerDragDropSystem : MonoBehaviour
 
         if (existingTower != null || existingObstacle != null)
         {
-            return true;
+            return false;
         }
 
         // 포인트 확인
         if(GameManager.Instance != null)
         {
-            if (!GameManager.Instance.HasPoint(currentDraggingTower.towerData.buildCost));
+            if (!GameManager.Instance.HasPoint(currentDraggingTower.towerData.buildCost))
             {
                 return false;
             }

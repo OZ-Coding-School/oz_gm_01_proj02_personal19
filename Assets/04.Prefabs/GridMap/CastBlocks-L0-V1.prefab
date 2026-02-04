@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3585106121369841415}
   - component: {fileID: 1293811019463718777}
   - component: {fileID: 6498994689005057706}
-  - component: {fileID: 2682525683900569839}
   - component: {fileID: 364881079008401610}
   m_Layer: 3
   m_Name: CastBlocks-L0-V1
@@ -85,25 +84,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2682525683900569839
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4331456296984066410}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9241646554acf4a438d9f02550c64606, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  terrainType: 0
-  gridPosition: {x: 0, y: 0}
-  worldPosition: {x: 0, y: 0, z: 0}
-  isWalkable: 0
-  gCost: 0
-  hCost: 0
-  parent: {fileID: 0}
 --- !u!64 &364881079008401610
 MeshCollider:
   m_ObjectHideFlags: 0

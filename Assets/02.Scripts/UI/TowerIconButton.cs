@@ -19,9 +19,17 @@ public class TowerIconButton : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     private TowerUIData towerUIData;
     private TowerDragDropSystem dragDropSystem;
+    private PlacementController placementController;
     private bool isDragging = false;
     private bool canAfford = true;
 
+    private void Awake()
+    {
+        if (placementController == null)
+        {
+            placementController = GetComponent<PlacementController>();
+        }
+    }
     /// <summary>
     /// 초기화
     /// </summary>
@@ -107,44 +115,41 @@ public class TowerIconButton : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         }
     }
 
+
     /// <summary>
     /// 드래그 시작
     /// </summary>
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if(!towerUIData.isUnlocked || !canAfford) return;
+        if (!canAfford || towerUIData == null) return;
 
-        isDragging = true;
-
-        //드래그 미리보기 생성
-        CreateDragPreview();
-
-        //시스템에 알림
-        if(dragDropSystem != null)
+        if (placementController == null)
         {
-            dragDropSystem.OnDragStart(towerUIData);
+            Debug.LogError("[TowerIconButton] PlacementController is NULL");
+            return;
         }
-    }
 
+        placementController.BeginPlacement(towerUIData);
+    }
     /// <summary>
     /// 드래그 중
     /// </summary>
     public void OnDrag(PointerEventData eventData)
     {
-        if (!isDragging || dragPreview == null) return;
+        //if (!isDragging || dragPreview == null) return;
 
-        Vector2 localPoint;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            dragCanvas.transform as RectTransform,
-            eventData.position,
-            dragCanvas.worldCamera,
-            out localPoint
-            );
+        //Vector2 localPoint;
+        //RectTransformUtility.ScreenPointToLocalPointInRectangle(
+        //    dragCanvas.transform as RectTransform,
+        //    eventData.position,
+        //    dragCanvas.worldCamera,
+        //    out localPoint
+        //    );
 
-        if(dragDropSystem != null)
-        {
-            dragDropSystem.OnDragUpdate(eventData.position);
-        }
+        //if(dragDropSystem != null)
+        //{
+        //    dragDropSystem.OnDragUpdate(eventData.position);
+        //}
     }
 
     /// <summary>
@@ -152,22 +157,22 @@ public class TowerIconButton : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     /// </summary>
     public void OnEndDrag(PointerEventData eventData)
     {
-        if(!isDragging) return;
+        //if(!isDragging) return;
 
-        isDragging = false;
+        //isDragging = false;
 
-        //드래그 미리보기 제거
-        if(dragPreview != null)
-        {
-            Destroy(dragPreview);
-            dragPreview = null;
-        }
+        ////드래그 미리보기 제거
+        //if(dragPreview != null)
+        //{
+        //    Destroy(dragPreview);
+        //    dragPreview = null;
+        //}
 
-        //시스템에 알림
-        if(dragDropSystem != null)
-        {
-            dragDropSystem.OnDrageEnd(eventData.position);
-        }
+        ////시스템에 알림
+        //if(dragDropSystem != null)
+        //{
+        //    dragDropSystem.OnDrageEnd(eventData.position);
+        //}
     }
 
     /// <summary>
@@ -175,6 +180,8 @@ public class TowerIconButton : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     /// </summary>
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if(towerUIData == null) return;
+
         if(!isDragging && iconImage != null && canAfford)
         {
             iconImage.color = towerUIData.highlightColor;
@@ -189,7 +196,10 @@ public class TowerIconButton : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     /// </summary>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if(!isDragging && iconImage != null && canAfford)
+        if (iconImage == null || towerUIData == null)
+            return;
+
+        if (!isDragging && iconImage != null && canAfford)
         {
             iconImage.color = towerUIData.normalColor;
         }
@@ -225,18 +235,19 @@ public class TowerIconButton : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     /// </summary>
     private void ShowTooltip()
     {
-        if(tooltipPanel != null)
-        {
-            tooltipPanel.SetActive(true);
+        if(tooltipPanel == null || towerUIData == null) return;
 
-            //툴팁 내용 업데이트
-            Text tooltipText = tooltipPanel.GetComponentInChildren<Text>();
-            if(tooltipText != null)
-            {
-                tooltipText.text = $"{towerUIData.displayName}\n +" +
-                    $"Cost: {towerUIData.towerData.buildCost}\n" +
-                    $"{towerUIData.description}";
-            }
+        tooltipPanel.SetActive(true);
+
+        TextMeshProUGUI tooltipText = tooltipPanel.GetComponentInChildren<TextMeshProUGUI>();
+
+        if (tooltipText != null)
+        {
+            tooltipText.text = 
+                $"{towerUIData.displayName}\n +" +
+                $"Cost: {towerUIData.towerData.buildCost}\n" +
+                $"{towerUIData.description}";
+
         }
     }
 
